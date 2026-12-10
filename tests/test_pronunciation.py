@@ -17,6 +17,9 @@ from korean.pronunciation import korean_pronunciation
         ("", ""),
         ("Hello, 백화점!", "Hello, 배콰점!"),
         ("국물 맛", "궁물 맏"),
+        ("백화점에", "배콰저메"),
+        ("꽃이", "꼬치"),
+        ("읽어", "일거"),
     ],
 )
 def test_korean_pronunciation(source, expected):
