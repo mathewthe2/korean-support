@@ -15,7 +15,7 @@ from .card_fields import hanja_button, deck_tags, korean, english, sound, front_
 # List of fields
 ######################################################################
 
-fields_list = ["Korean", "English", "Hanja", "Sound"]
+fields_list = ["Korean", "Pronunciation", "English", "Hanja", "Sound"]
 
 # Card templates
 ######################################################################
