@@ -23,8 +23,8 @@ jobs:
       # them to HTTPS so the runner can clone them without an SSH key.
       - name: Initialize submodules
         run: |
-          git config --global url."https://github.com/".insteadOf "git@github.com:"
-          git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+          git config --global --add url."https://github.com/".insteadOf "git@github.com:"
+          git config --global --add url."https://github.com/".insteadOf "ssh://git@github.com/"
           git submodule update --init --recursive
 
       - name: Build add-on package
