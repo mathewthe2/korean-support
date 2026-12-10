@@ -17,6 +17,7 @@ from .edit_functions import (
     hanja,
     english,
 )
+from .pronunciation import korean_pronunciation
 
 
 # Returns 1 if a translation was found in the dictionary, otherwise returns 0
@@ -66,6 +67,15 @@ def update_Hanja_fields(hangul, dico):
     return 1
 
 
+def update_Pronunciation_fields(hangul, dico):
+    """Fill Pronunciation from Korean when the destination is empty."""
+    pronunciation_fields = config.options["fields"].get("pronunciation", ["Pronunciation"])
+    if has_field(pronunciation_fields, dico) and get_any(pronunciation_fields, dico) == "":
+        pronunciation = korean_pronunciation(hangul)
+        if pronunciation:
+            setAll(pronunciation_fields, dico, to=pronunciation)
+
+
 def eraseFields(note):
     for fields in config.options["fields"].values():
         setAll(fields, note, to="")
@@ -80,6 +90,7 @@ def updateFields(note, currentField, fieldNames):
             update_Sound_fields(fieldsCopy[currentField], fieldsCopy)
             update_Silhouette_fields(fieldsCopy[currentField], fieldsCopy)
             update_Hanja_fields(fieldsCopy[currentField], fieldsCopy)
+            update_Pronunciation_fields(fieldsCopy[currentField], fieldsCopy)
         else:
             eraseFields(fieldsCopy)
 

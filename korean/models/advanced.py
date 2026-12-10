@@ -25,7 +25,7 @@ from .card_fields import (
 # List of fields
 ######################################################################
 
-fields_list = ["Korean", "English", "Hanja", "Sound", "Silhouette", "Comment"]
+fields_list = ["Korean", "Pronunciation", "English", "Hanja", "Sound", "Silhouette", "Comment"]
 
 # Card templates
 ######################################################################
