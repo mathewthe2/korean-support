@@ -1,0 +1,42 @@
+name: Release Anki add-on
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish add-on ZIP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # The repository records its public submodules with SSH URLs. Rewrite
+      # them to HTTPS so the runner can clone them without an SSH key.
+      - name: Initialize submodules
+        run: |
+          git config --global --add url."https://github.com/".insteadOf "git@github.com:"
+          git config --global --add url."https://github.com/".insteadOf "ssh://git@github.com/"
+          git submodule update --init --recursive
+
+      - name: Build add-on package
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes rsync zip
+          bash package.sh
+          test -s korean.zip
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: korean.zip
