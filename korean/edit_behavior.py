@@ -71,7 +71,9 @@ def update_Pronunciation_fields(hangul, dico):
     """Fill Pronunciation from Korean when the destination is empty."""
     pronunciation_fields = config.options["fields"].get("pronunciation", ["Pronunciation"])
     if has_field(pronunciation_fields, dico) and get_any(pronunciation_fields, dico) == "":
-        setAll(pronunciation_fields, dico, to=korean_pronunciation(hangul))
+        pronunciation = korean_pronunciation(hangul)
+        if pronunciation:
+            setAll(pronunciation_fields, dico, to=pronunciation)
 
 
 def eraseFields(note):
